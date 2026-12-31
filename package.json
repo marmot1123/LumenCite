@@ -1,6 +1,7 @@
 {
   "name": "lumencite",
   "private": true,
+  "packageManager": "pnpm@11.27.0",
   "version": "1.0.0",
   "type": "module",
   "scripts": {

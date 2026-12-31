@@ -193,7 +193,7 @@ Windows 専用なので、PoC 成功だけで現行 VM を削除しない。v1.1
    （`bundle.resources` の非 glob エントリは `tauri-build` が実在を要求する）ので、
    ここは機械が止めてくれる。**黙って壊れるのは次の手順で `--config` を落としたときだけ**
    ── 署名設定と `resources` が同時に消え、**未署名で pdfium も入っていない**インストーラが出来上がる
-5. [ ] 署名込みでビルド:
+5. [ ] 対象タグの `.node-version` と `package.json` の `packageManager` に合わせて Node.js と pnpm を用意し、署名込みでビルド:
    ```pwsh
    pnpm install --frozen-lockfile
    pnpm tauri build --config src-tauri/tauri.release-windows.conf.json

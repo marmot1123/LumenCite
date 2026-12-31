@@ -55,14 +55,15 @@ Do not hand-edit generated or dependency directories such as `node_modules/`,
 
 ## Commands
 
-Use Node.js 18+, pnpm 9+, and the stable Rust toolchain. Use `pnpm`; do not
-create npm or Yarn lockfiles.
+Use the Node.js version in `.node-version`, the pnpm version in the root
+`package.json` (`packageManager`), and stable Rust. Update tool versions in
+dedicated PRs. Do not create npm or Yarn lockfiles.
 
 Run commands from the repository root unless a command explicitly changes
 directory:
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm tauri dev
 pnpm build
 (cd src-tauri && cargo test)
