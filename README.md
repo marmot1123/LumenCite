@@ -63,6 +63,8 @@ Most developer docs under `docs/` are currently written in Japanese.
 
 ### Run in dev mode
 
+Read the [development workflow](docs/DEVELOPMENT.md) first. Run the desktop app only in an isolated test environment with synthetic data. A separate worktree can still open and modify your regular library at startup.
+
 ```bash
 pnpm install --frozen-lockfile
 pnpm tauri dev
@@ -82,7 +84,7 @@ Installers for each OS (`.dmg` / `.msi` / `.deb` / `.AppImage`) are written unde
 
 ```bash
 # Rust
-cd src-tauri && cargo test
+(cd src-tauri && cargo test)
 
 # Frontend (type check + build)
 pnpm build

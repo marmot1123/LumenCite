@@ -9,6 +9,23 @@ LumenCite is a desktop reference manager built with Tauri 2, Rust, SQLite via
 sqlx, React 18, strict TypeScript, and Vite. The repository also contains a
 Manifest V3 browser extension.
 
+## Before starting
+
+Read [the development workflow](docs/DEVELOPMENT.md) for the issue, review,
+and PR process. Check the branch, worktree and existing edits. Keep development
+out of any checkout used by a running daily-use app.
+
+A worktree does not isolate application data. Never use a real library, its
+copies, saved credentials or live integrations for development or tests.
+Until #115 provides isolation, run the desktop app only in a verified isolated
+environment with synthetic data. The CLI variable `LUMENCITE_DB_PATH` does
+not isolate the GUI, startup restore, attachments or keychain. If isolation
+is unavailable, run safe checks and report the missing runtime verification.
+
+Within the agreed scope, follow the user's authorization for implementation,
+push, PR creation and CI follow-up. Leave merge decisions to the maintainer.
+Do not infer permission to tag or publish from permission to merge.
+
 ## Sources of Truth
 
 Read the relevant documents before changing behavior, and keep them aligned
@@ -64,7 +81,6 @@ directory:
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm tauri dev
 pnpm build
 (cd src-tauri && cargo test)
 (cd src-tauri && cargo clippy --all-targets --all-features -- -D warnings)
@@ -73,7 +89,7 @@ pnpm --filter lumencite-clipper build
 pnpm tauri build
 ```
 
-- `pnpm tauri dev` runs the complete application with Rust commands available.
+- In an isolated environment, `pnpm tauri dev` runs the full desktop app.
 - `pnpm dev` runs only Vite on fixed port `1420`; use it only for frontend work
   that does not require the Tauri runtime.
 - `pnpm build` runs strict TypeScript checking and the production Vite build.
@@ -102,6 +118,11 @@ command used by CI from `src-tauri/`. Prefer fixing the lint over adding an
 local installation and may report additional lints.
 
 ## Development Workflow
+
+Agree on acceptance criteria first. Seek independent review for feature
+changes and changes affecting data safety. Distinguish code inspection from
+runtime evidence. Use the [PR template](.github/pull_request_template.md)
+to record results, missing checks and unresolved findings.
 
 Follow Red-Green-Refactor where practical:
 

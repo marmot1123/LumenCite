@@ -70,6 +70,8 @@ brew install --cask lumencite
 
 ### 開発モードで起動
 
+先に[開発手順](docs/DEVELOPMENT.md)を確認し、合成データを用意した隔離環境で起動してください。別の worktree からでも、起動時に日常利用のライブラリを開いて変更する可能性があります。
+
 ```bash
 pnpm install --frozen-lockfile
 pnpm tauri dev
@@ -90,7 +92,7 @@ pnpm tauri build
 
 ```bash
 # Rust
-cd src-tauri && cargo test
+(cd src-tauri && cargo test)
 
 # フロントエンド（型チェック + ビルド）
 pnpm build
