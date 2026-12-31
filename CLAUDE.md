@@ -8,6 +8,10 @@ LumenCite is a desktop reference (bibliography) management application. The stac
 
 ## Commands
 
+Read [the development workflow](docs/DEVELOPMENT.md) before launching the
+app. Use an isolated environment with synthetic data. A worktree alone
+does not isolate the daily library, startup restore or credentials.
+
 | Task | Command |
 |------|---------|
 | Dev (frontend + Rust) | `pnpm tauri dev` |
