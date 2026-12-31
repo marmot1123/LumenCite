@@ -64,14 +64,14 @@ brew install --cask lumencite
 
 ### 必要環境
 
-- [Node.js](https://nodejs.org/) 18 以上と [pnpm](https://pnpm.io/) 9 以上
+- [Node.js](https://nodejs.org/) は [.node-version](.node-version)、[pnpm](https://pnpm.io/) は [package.json](package.json) の `packageManager` で指定したバージョンを使用
 - [Rust](https://www.rust-lang.org/tools/install)（stable ツールチェーン）
 - Tauri の前提条件：https://tauri.app/start/prerequisites/
 
 ### 開発モードで起動
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm tauri dev
 ```
 

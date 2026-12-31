@@ -57,14 +57,14 @@ Most developer docs under `docs/` are currently written in Japanese.
 
 ### Requirements
 
-- [Node.js](https://nodejs.org/) 18+ and [pnpm](https://pnpm.io/) 9+
+- [Node.js](https://nodejs.org/) as pinned in [.node-version](.node-version) and [pnpm](https://pnpm.io/) as pinned by `packageManager` in [package.json](package.json)
 - [Rust](https://www.rust-lang.org/tools/install) (stable toolchain)
 - Tauri prerequisites: https://tauri.app/start/prerequisites/
 
 ### Run in dev mode
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm tauri dev
 ```
 
