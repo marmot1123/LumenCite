@@ -10,6 +10,8 @@
 
 **公式サイト:** [lumencite.com](https://lumencite.com)
 
+**お問い合わせ:** [support@lumencite.com](mailto:support@lumencite.com)
+
 ![ライブラリ画面](docs/screenshots/library_view.png)
 
 ![詳細画面](docs/screenshots/detail_view.png)
